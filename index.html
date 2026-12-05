@@ -3,38 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AGATHA · Equipo HIVEND</title>
-<meta name="description" content="AGATHA: sistema de monitoreo y alertas tempranas para el gasoducto Otero–Santana. Equipo HIVEND Solutions.">
+<title>HIVEND Solutions · Desarrollo de software web, móvil e IoT</title>
+<meta name="description" content="HIVEND Solutions diseña y construye plataformas web, apps Android y backends para operaciones en campo. Caso destacado: AGATHA, monitoreo y alertas tempranas para el gasoducto Otero–Santana.">
 <link rel="icon" href="assets/img/hivend-isotipo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
-/* VOICE: formal, sobrio, de equipo de ingeniería que entrega a un cliente.
-   IDEA: la ficha técnica de un proyecto de infraestructura: el ducto atraviesa la página.
-   PICTURE: producto real (web + app) sobre el trazado del gasoducto con nodos sensores.
-   COLOUR and TYPE: azul marino HIVEND #0A1E42, azul AGATHA #2563EB, acento turquesa del isotipo; Geist + JetBrains Mono para datos.
-   LAYOUT: bandas a todo el ancho, contenido a 1200px, una sección por pregunta del visitante. */
+/* VOICE: equipo de ingeniería que se presenta a un cliente potencial: seguro, concreto, sin relleno.
+   IDEA: "software que llega hasta el terreno": del sensor a la pantalla del técnico. El ducto atraviesa el hero.
+   PICTURE: producto real (web + app AGATHA) como prueba de lo que el equipo construye.
+   COLOUR and TYPE: azul marino HIVEND #0A1E42, azul #2563EB, acento turquesa del isotipo; Geist + JetBrains Mono para datos.
+   LAYOUT: bandas a todo el ancho, contenido a 1200px: oferta → servicios → caso → capturas → método → equipo → contacto. */
 :root{color-scheme:light dark;
   --bg:light-dark(#ffffff,#0b1220);--alt:light-dark(#f3f6fb,#0f182a);--card:light-dark(#ffffff,#121d33);
   --ink:light-dark(#0a1e42,#e6ecf7);--muted:light-dark(#4a5873,#9aa8c2);--line:light-dark(#dde4ef,#22304d);
   --navy:#0a1e42;--blue:light-dark(#2563eb,#60a5fa);--blue-s:light-dark(#e8f0fe,#162a52);--teal:#19d3c5;
   --y:#eab308;--o:#f97316;--r:#dc2626;--g:#22c55e}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
 img{max-width:100%;display:block}
 a{color:var(--blue)}
 .wrap{max-width:1200px;margin:0 auto}
-.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.band{padding:clamp(56px,8vw,104px) max(5vw,16px)}
 .alt{background:var(--alt)}
 h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance;font-weight:650;letter-spacing:-.01em}
-h2{font-size:clamp(28px,3.4vw,40px)}
+h2{font-size:clamp(28px,3.4vw,42px)}
 h3{font-size:19px;line-height:1.3}
-.lead{font-size:17px;color:var(--muted);max-width:64ch;margin:14px 0 0}
+.kicker{font:500 13px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--blue);margin-bottom:12px}
+.lead{font-size:17.5px;color:var(--muted);max-width:62ch;margin:14px 0 0}
 .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
-.head{margin-bottom:clamp(28px,4vw,44px)}
+.head{margin-bottom:clamp(30px,4vw,48px)}
 
 /* Navegación */
 .nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--navy) 94%,transparent);backdrop-filter:blur(8px);color:#fff}
@@ -42,133 +42,119 @@ h3{font-size:19px;line-height:1.3}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:650;letter-spacing:.02em;flex:none}
 .brand img{width:30px;height:auto}
 .brand small{display:block;font-weight:400;font-size:12px;color:#a9b8d6;letter-spacing:0}
-.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none;align-items:center}
 .links a{flex:none;color:#d7e0f2;text-decoration:none;font-size:14px;padding:10px 12px;border-radius:8px;white-space:nowrap}
 .links a:hover,.links a:focus-visible{background:#ffffff14;color:#fff}
+.links a.go{background:#2563eb;color:#fff;font-weight:600;margin-left:6px}.links a.go:hover{background:#1d4ed8}
 
 /* Hero */
 .hero{background:var(--navy);color:#fff;position:relative;overflow:hidden;padding-bottom:0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;position:relative;z-index:1}
-.hero h1{font-size:clamp(34px,4.6vw,54px);line-height:1.05;max-width:18ch}
-.hero p{color:#c3cfe6;font-size:18px;max-width:60ch;margin:18px 0 0}
-.tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:#c3cfe6;margin-bottom:18px}
-.tag svg{flex:none}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:1px solid transparent}
+.hero h1{font-size:clamp(36px,5vw,60px);line-height:1.03;max-width:16ch}
+.hero h1 em{font-style:normal;color:var(--teal)}
+.hero p{color:#c3cfe6;font-size:18.5px;max-width:56ch;margin:20px 0 0}
+.tag{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:#c3cfe6;margin-bottom:20px}
+.tag img{width:24px;height:auto}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:10px;font-weight:600;font-size:15.5px;text-decoration:none;border:1px solid transparent;cursor:pointer}
 .btn.p{background:#2563eb;color:#fff}.btn.p:hover{background:#1d4ed8}
 .btn.s{border-color:#ffffff40;color:#fff}.btn.s:hover{background:#ffffff12}
 .btn:focus-visible,.tab:focus-visible,.gnav button:focus-visible,.links a:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.proof{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;font-size:14px;color:#a9b8d6}
+.proof span{display:inline-flex;align-items:center;gap:8px}
+.proof i{width:7px;height:7px;border-radius:50%;background:var(--teal)}
 .pipe{position:absolute;left:0;right:0;bottom:0;width:100%;height:180px;pointer-events:none;opacity:.9}
-.shot{position:relative;margin-top:8px;padding-bottom:0;height:clamp(260px,40vw,470px)}
-.laptop{position:absolute;left:0;right:12%;top:0;border-radius:12px 12px 0 0;overflow:hidden;box-shadow:0 30px 60px -20px #000a;border:1px solid #ffffff26;background:#0f172a}
+.shot{position:relative;margin-top:8px;height:clamp(270px,42vw,480px)}
+.laptop{position:absolute;left:0;right:14%;top:0;border-radius:12px 12px 0 0;overflow:hidden;box-shadow:0 30px 60px -20px #000a;border:1px solid #ffffff26;background:#0f172a}
 .laptop .bar{height:26px;background:#1e293b;display:flex;gap:6px;align-items:center;padding:0 10px}
 .laptop .bar i{width:9px;height:9px;border-radius:50%;background:#475569}
-.phone{position:absolute;right:2%;bottom:-40px;width:clamp(130px,18vw,230px);aspect-ratio:9/19;border-radius:28px;border:7px solid #0b1220;background:#0b1220;overflow:hidden;box-shadow:0 30px 60px -10px #000c,0 0 0 1px #ffffff2a}
+.phone{position:absolute;right:2%;bottom:-40px;width:clamp(130px,18vw,230px);aspect-ratio:9/20;border-radius:28px;border:7px solid #0b1220;background:#0b1220;overflow:hidden;box-shadow:0 30px 60px -10px #000c,0 0 0 1px #ffffff2a}
 .phone img,.pf img{width:100%;height:100%;object-fit:cover;object-position:top}
-@media(min-width:980px){.hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:end}.hero .copy{padding-bottom:150px}.shot{height:480px}}
+@media(min-width:980px){.hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:end}.hero .copy{padding-bottom:150px}.shot{height:490px}}
 
-/* Qué es */
-.two{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
-@media(min-width:900px){.two{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
-.two p{margin:0 0 14px}
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;align-self:start}
-.fact{background:var(--card);padding:22px}
-.fact b{display:block;font-size:clamp(26px,3vw,34px);font-weight:650;line-height:1.1;color:var(--blue)}
+/* Servicios */
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1050px){.grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.card p{margin:8px 0 0;color:var(--muted);font-size:15.5px}
+.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--blue-s);color:var(--blue);margin-bottom:18px}
+.tech{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tech span{font:500 12px "JetBrains Mono",ui-monospace,monospace;padding:4px 9px;border-radius:6px;background:var(--alt);border:1px solid var(--line);color:var(--muted)}
+
+/* Caso */
+.case{display:grid;grid-template-columns:minmax(0,1fr);gap:40px}
+@media(min-width:920px){.case{grid-template-columns:minmax(0,6fr) minmax(0,5fr)}}
+.case p{margin:0 0 14px}
+.ps{display:grid;gap:14px;margin-top:22px}
+.ps div{border-left:3px solid var(--blue);padding:2px 0 2px 16px}
+.ps b{display:block;font-size:14px;color:var(--blue);font-weight:600}
+.ps span{color:var(--muted);font-size:15.5px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;align-self:start}
+.fact{background:var(--card);padding:24px}
+.fact b{display:block;font-size:clamp(26px,3vw,36px);font-weight:650;line-height:1.1;color:var(--blue)}
 .fact span{font-size:14px;color:var(--muted)}
-.levels{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.levels{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
 .chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--alt);border:1px solid var(--line)}
 .chip i{width:8px;height:8px;border-radius:50%}
-
-/* Cómo funciona */
-.flow{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;counter-reset:s;list-style:none;padding:0;margin:0}
-@media(min-width:700px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(min-width:1050px){.flow{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;position:relative}
-.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--blue-s);color:var(--blue);margin-bottom:16px}
-.step p{margin:8px 0 0;color:var(--muted);font-size:15px}
-.step .tech{margin-top:14px;font-size:12.5px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
-@media(min-width:1050px){.step:not(:last-child)::after{content:"";position:absolute;top:46px;right:-17px;width:18px;height:2px;background:var(--blue);z-index:1}}
+.arch{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:48px;list-style:none;padding:0}
+@media(min-width:800px){.arch{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.arch li{background:var(--alt);border:1px solid var(--line);border-radius:12px;padding:16px 18px;position:relative}
+.arch b{display:block;font-size:15.5px}
+.arch span{font-size:14px;color:var(--muted)}
+@media(min-width:800px){.arch li:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--blue);font-weight:700;z-index:1}}
 
 /* Capturas */
 .tabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:24px}
 .tab{min-height:44px;padding:0 18px;border:0;border-radius:9px;background:none;color:var(--muted);font:600 15px Geist,system-ui,sans-serif;cursor:pointer}
 .tab[aria-selected=true]{background:var(--blue);color:#fff}
-.gal{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
+.gal{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
 .gal[hidden]{display:none}
 .gal figure{flex:none;scroll-snap-align:start;margin:0}
 .gal.web figure{width:min(700px,86vw)}
-.gal.app figure{width:min(250px,64vw)}
+.gal.app figure{width:min(240px,62vw)}
 .bf{border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0f172a;box-shadow:0 18px 40px -22px #0a1e4255}
 .bf .bar{height:24px;background:#1e293b;display:flex;gap:6px;align-items:center;padding:0 10px}
 .bf .bar i{width:8px;height:8px;border-radius:50%;background:#475569}
-.pf{aspect-ratio:9/19.5;border-radius:26px;border:7px solid #0b1220;overflow:hidden;background:#0b1220;box-shadow:0 18px 40px -18px #0a1e4266}
+.pf{aspect-ratio:9/20;border-radius:26px;border:7px solid #0b1220;overflow:hidden;background:#0b1220;box-shadow:0 18px 40px -18px #0a1e4266}
 figcaption{margin-top:12px;font-size:14.5px;color:var(--muted)}
 figcaption b{color:var(--ink);font-weight:600;display:block}
 .gnav{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
 .gnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
-.note{font-size:13px;color:var(--muted);margin-top:14px}
+
+/* Método */
+.steps{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;list-style:none;padding:0;margin:0;counter-reset:s}
+@media(min-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1050px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.steps li{counter-increment:s;padding-top:18px;border-top:2px solid var(--blue)}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;font:500 13px "JetBrains Mono",monospace;color:var(--blue);margin-bottom:10px}
+.steps p{margin:8px 0 0;color:var(--muted);font-size:15.5px}
 
 /* Equipo */
-.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:18px}
-.member{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.member{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column}
 .av{width:80px;height:80px;border-radius:50%;display:grid;place-items:center;font-size:28px;font-weight:650;color:#fff;background:linear-gradient(135deg,#19d3c5,#2563eb 70%,#3b3fd8);margin-bottom:18px;overflow:hidden;flex:none}
 .av img{width:100%;height:100%;object-fit:cover}
 .member .role{color:var(--blue);font-weight:600;font-size:14.5px;margin-top:6px}
-.member .area{color:var(--muted);font-size:14px;margin-top:2px}
-.member ul{list-style:none;padding:0;margin:16px 0 0;border-top:1px solid var(--line);padding-top:12px;font-size:14px;display:grid;gap:6px}
-.member li{display:flex;gap:8px}
-.member li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--teal);margin-top:9px}
+.member p{color:var(--muted);font-size:14.5px;margin:10px 0 0}
+.member .tech{margin-top:auto;padding-top:16px}
 
-/* Avances */
-.tl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
-.sp{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;position:relative;padding-bottom:22px}
-.sp::before{content:"";position:absolute;left:13px;top:26px;bottom:0;width:2px;background:var(--line)}
-.sp:last-child::before{display:none}
-.dot{width:28px;height:28px;border-radius:50%;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--muted)}
-.sp.done .dot{background:var(--blue);border-color:var(--blue);color:#fff}
-.sp.now .dot{border-color:var(--blue);color:var(--blue);box-shadow:0 0 0 5px var(--blue-s)}
-.sp h3{font-size:16.5px}
-.sp .d{font-size:13px;color:var(--muted)}
-.sp p{margin:4px 0 0;font-size:14.5px;color:var(--muted)}
-.st{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:2px;background:var(--alt);color:var(--muted)}
-.done .st{background:color-mix(in srgb,var(--g) 16%,transparent);color:light-dark(#15803d,#4ade80)}
-.now .st{background:var(--blue-s);color:var(--blue)}
-@media(min-width:1000px){
-  .tl{grid-template-columns:repeat(7,minmax(0,1fr));gap:14px}
-  .sp{grid-template-columns:minmax(0,1fr);gap:12px;padding:0}
-  .sp::before{left:28px;right:-14px;top:13px;bottom:auto;width:auto;height:2px}
-  .st{margin:6px 0 0;display:table}}
-.built{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;margin-top:48px}
-@media(min-width:850px){.built{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
-.box ul{margin:12px 0 0;padding-left:18px;font-size:15px;color:var(--muted);display:grid;gap:6px}
-.box h3{display:flex;align-items:center;gap:10px}
-
-/* Entregables */
-table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:15px}
-th{text-align:left;font-size:13px;font-weight:600;color:var(--muted);background:var(--alt);padding:12px 16px;border-bottom:1px solid var(--line)}
-td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
-tr:last-child td{border-bottom:0}
-td .n{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--blue);margin-right:6px;white-space:nowrap}
-td small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
-.doc{display:inline-flex;align-items:center;gap:6px;font-weight:600;text-decoration:none;white-space:nowrap;min-height:32px}
-.soon{color:var(--muted);font-size:13.5px;white-space:nowrap}
+/* Contacto */
+.contact{background:var(--navy);color:#fff;text-align:center}
+.contact h2{max-width:20ch;margin:0 auto}
+.contact p{color:#c3cfe6;max-width:56ch;margin:16px auto 0;font-size:17.5px}
+.contact .cta{justify-content:center}
 
 /* Pie */
-footer{background:var(--navy);color:#c3cfe6;font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between}
-footer .fl{display:flex;align-items:center;gap:12px;color:#fff;font-weight:650;font-size:17px}footer .fl img{width:40px;height:auto}footer .fl small{display:block;font-weight:400;font-size:12.5px;color:#a9b8d6}
-footer b{color:#fff}
+footer{background:#071530;color:#a9b8d6;font-size:14px;padding:28px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;justify-content:space-between}
+footer .fl{display:flex;align-items:center;gap:12px;color:#fff;font-weight:650}footer .fl img{width:32px;height:auto}
 
 @media(max-width:600px){
   .facts{grid-template-columns:minmax(0,1fr)}
   .brand small{display:none}
   .nav .wrap{flex-wrap:wrap;gap:4px 12px;padding-bottom:4px}.links{margin-left:-8px;width:calc(100% + 8px)}
-  .links a{padding:8px;font-size:13.5px}
-  table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
-  .stack td{display:flow-root;border:0;padding:3px 16px;padding-inline-start:calc(8em + 16px);text-align:start}
-  .stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted);font-size:13px}
-  .stack td:empty{display:none}}
+  .links a{padding:8px;font-size:13.5px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{display:none}}
 </style>
 </head>
@@ -176,14 +162,14 @@ footer b{color:#fff}
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#inicio"><img src="assets/img/hivend-isotipo.png" alt=""><span>AGATHA<small>HIVEND Solutions</small></span></a>
+    <a class="brand" href="#inicio"><img src="assets/img/hivend-isotipo.png" alt=""><span>HIVEND<small>Solutions</small></span></a>
     <nav class="links" aria-label="Secciones">
-      <a href="#proyecto">Proyecto</a>
-      <a href="#funcionamiento">Cómo funciona</a>
-      <a href="#capturas">Capturas</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#caso">Caso AGATHA</a>
+      <a href="#producto">Producto</a>
+      <a href="#metodo">Cómo trabajamos</a>
       <a href="#equipo">Equipo</a>
-      <a href="#avances">Avances</a>
-      <a href="#entregables">Entregables</a>
+      <a class="go" href="#contacto">Hablemos</a>
     </nav>
   </div>
 </header>
@@ -200,155 +186,151 @@ footer b{color:#fff}
     <g>
       <circle cx="180" cy="458" r="7" fill="#22c55e"/><circle cx="420" cy="500" r="7" fill="#22c55e"/>
       <circle cx="640" cy="437" r="7" fill="#eab308"/>
-      <circle class="pulse" cx="820" cy="430" r="7" fill="none" stroke="#dc2626" stroke-width="2"><animate attributeName="r" values="7;26" dur="2.2s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".9;0" dur="2.2s" repeatCount="indefinite"/></circle>
-      <circle cx="820" cy="430" r="8" fill="#dc2626"/>
+      <circle class="pulse" cx="820" cy="430" r="7" fill="none" stroke="#f97316" stroke-width="2"><animate attributeName="r" values="7;26" dur="2.2s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values=".9;0" dur="2.2s" repeatCount="indefinite"/></circle>
+      <circle cx="820" cy="430" r="8" fill="#f97316"/>
     </g>
   </svg>
   <div class="wrap">
     <div class="copy">
-      <div class="tag"><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#2563eb"/><path d="M15 37 24 11l9 26" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 27h27" stroke="#93c5fd" stroke-width="3.5" stroke-linecap="round"/><circle cx="37" cy="27" r="3.6" fill="#fff"/></svg>Sistema de monitoreo y alertas tempranas · Cliente: 0G Colombia S.A.S.</div>
-      <h1>Alertas tempranas para el gasoducto Otero–Santana</h1>
-      <p>AGATHA conecta sensores instalados sobre la tubería con una plataforma web y una app Android, para detectar a tiempo posibles fugas y movimientos del terreno y atenderlos en campo.</p>
-      <div class="cta"><a class="btn p" href="#entregables">Ver entregables</a><a class="btn s" href="#equipo">Conocer al equipo</a></div>
+      <div class="tag"><img src="assets/img/hivend-isotipo.png" alt="">HIVEND Solutions · Equipo de desarrollo de software</div>
+      <h1>Software que llega <em>hasta el terreno</em></h1>
+      <p>Diseñamos y construimos plataformas web, apps Android y backends para operaciones que no se detienen: del sensor en campo a la pantalla de quien toma la decisión, en tiempo real y aun sin señal.</p>
+      <div class="cta"><a class="btn p" href="#contacto">Cuéntenos su proyecto</a><a class="btn s" href="#caso">Ver caso AGATHA</a></div>
+      <div class="proof"><span><i></i>Web + móvil + backend</span><span><i></i>Offline-first</span><span><i></i>Alertas push en tiempo real</span></div>
     </div>
-    <div class="shot" aria-label="Capturas de la plataforma web y la app móvil">
-      <div class="laptop"><div class="bar"><i></i><i></i><i></i></div><img src="assets/img/web-mapa.jpg" alt="Pantalla principal de la plataforma web con el mapa del gasoducto y las últimas alertas"></div>
-      <div class="phone"><img src="assets/img/app-dispositivos.jpg" alt="App Android: dispositivos del tramo con batería y última comunicación"></div>
+    <div class="shot" aria-label="Plataforma web y app móvil construidas por HIVEND para AGATHA">
+      <div class="laptop"><div class="bar"><i></i><i></i><i></i></div><img src="assets/img/web-mapa.jpg" alt="Plataforma web AGATHA con el mapa del gasoducto y las últimas alertas"></div>
+      <div class="phone"><img src="assets/img/app-alertas.jpg" alt="App Android AGATHA: lista de alertas por nivel"></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="proyecto">
-  <div class="wrap two">
-    <div>
-      <h2>Qué es AGATHA</h2>
-      <p class="lead" style="margin-bottom:22px">Un sistema que vigila el gasoducto de forma continua y avisa a las personas correctas cuando algo cambia.</p>
-      <p>Los nodos sensores, ubicados a lo largo del trazado, miden cada 15 minutos variables acústicas (para detectar fugas), de movimiento y orientación de la tubería (para detectar deslizamientos) y condiciones ambientales. El backend procesa esos datos y, cuando un valor supera los umbrales definidos para cada dispositivo, genera una alerta con su nivel de criticidad.</p>
-      <p>Los operadores la ven en tiempo real en la plataforma web, donde la clasifican como <em>Confirmada</em> o <em>Falsa alerta</em> y la etiquetan con su causa. El personal de campo recibe una notificación en la app Android, consulta el detalle, registra el reporte de inspección con fotos y puede trabajar sin conexión: los datos se sincronizan al volver la señal.</p>
-      <p>Cada registro guarda fecha, hora y origen (web o app móvil), de modo que toda la gestión de una alerta queda trazable.</p>
-      <div class="levels" aria-label="Niveles de alerta">
-        <span class="chip"><i style="background:var(--y)"></i>Amarilla</span><span class="chip"><i style="background:var(--o)"></i>Naranja</span><span class="chip"><i style="background:var(--r)"></i>Roja</span><span class="chip"><i style="background:#9ca3af"></i>Aviso: sin comunicación</span>
+<section class="band" id="servicios">
+  <div class="wrap">
+    <div class="head"><div class="kicker">Servicios</div><h2>Un solo equipo, de punta a punta</h2><p class="lead">Nos encargamos de todo el producto: análisis, diseño, desarrollo, pruebas y puesta en marcha. Usted habla con un equipo, no con cuatro proveedores.</p></div>
+    <div class="grid c3">
+      <article class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Plataformas web</h3><p>Paneles operativos con mapas, telemetría, gestión de casos e informes exportables, pensados para el trabajo diario de su equipo.</p><div class="tech"><span>SPA</span><span>Mapas</span><span>Excel</span></div></article>
+      <article class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><h3>Apps móviles Android</h3><p>Apps nativas para personal de campo: funcionan sin conexión, toman fotos, registran reportes y sincronizan solas al volver la señal.</p><div class="tech"><span>Kotlin</span><span>Jetpack Compose</span><span>Room</span></div></article>
+      <article class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg></div><h3>Backend y APIs</h3><p>Servicios que reciben datos de dispositivos, aplican reglas de negocio y exponen APIs seguras para todos sus clientes.</p><div class="tech"><span>Go</span><span>API REST</span><span>Clave de API</span></div></article>
+      <article class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12a7 7 0 0 1 14 0M8.5 12a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M2 19h20"/></svg></div><h3>Integración IoT</h3><p>Conectamos sensores en campo con su software: ingesta de telemetría, cálculo de indicadores y detección de anomalías.</p><div class="tech"><span>Telemetría</span><span>Umbrales</span><span>Series de tiempo</span></div></article>
+      <article class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><h3>Alertas en tiempo real</h3><p>Notificaciones push por nivel de criticidad, con escalamiento y trazabilidad de quién atendió cada evento y desde dónde.</p><div class="tech"><span>FCM</span><span>Escalamiento</span><span>Auditoría</span></div></article>
+      <article class="card"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></div><h3>Calidad y soporte</h3><p>Pruebas de integración de extremo a extremo, manuales de usuario y técnicos, y soporte con garantía después de la entrega.</p><div class="tech"><span>QA</span><span>CI</span><span>Garantía</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="caso">
+  <div class="wrap">
+    <div class="case">
+      <div>
+        <div class="kicker">Caso de éxito</div>
+        <h2>AGATHA: alertas tempranas para un gasoducto</h2>
+        <p class="lead" style="margin-bottom:6px">Para 0G Colombia S.A.S. construimos el sistema que vigila el gasoducto Otero–Santana y avisa a tiempo cuando algo cambia.</p>
+        <div class="ps">
+          <div><b>El reto</b><span>Detectar a tiempo posibles fugas y deslizamientos a lo largo del ducto, en zonas rurales donde la señal móvil no es constante.</span></div>
+          <div><b>La solución</b><span>Sensores sobre la tubería, un backend que calcula indicadores y genera alertas por nivel, una plataforma web para los operadores y una app Android para el personal de campo.</span></div>
+          <div><b>El resultado</b><span>Cada alerta llega al celular del técnico, se clasifica y se documenta con fotos desde el sitio, con o sin conexión, y toda la gestión queda trazable.</span></div>
+        </div>
+        <div class="levels" aria-label="Niveles de alerta">
+          <span class="chip"><i style="background:var(--y)"></i>Amarilla</span><span class="chip"><i style="background:var(--o)"></i>Naranja</span><span class="chip"><i style="background:var(--r)"></i>Roja</span><span class="chip"><i style="background:#9ca3af"></i>Aviso sin comunicación</span>
+        </div>
+      </div>
+      <div class="facts">
+        <div class="fact"><b class="mono">15 min</b><span>entre mediciones de cada nodo sensor</span></div>
+        <div class="fact"><b class="mono">3</b><span>niveles de alerta con escalamiento y línea de tiempo</span></div>
+        <div class="fact"><b class="mono">2</b><span>clientes (web y Android) sobre un mismo backend</span></div>
+        <div class="fact"><b class="mono">30 días</b><span>de historial disponible en la app sin conexión</span></div>
       </div>
     </div>
-    <div class="facts">
-      <div class="fact"><b class="mono">15 min</b><span>entre mediciones de cada nodo sensor</span></div>
-      <div class="fact"><b class="mono">1 h</b><span>cálculo del indicador de fuga con las últimas 24 horas</span></div>
-      <div class="fact"><b class="mono">3</b><span>niveles de alerta, con escalamiento y línea de tiempo</span></div>
-      <div class="fact"><b class="mono">30 días</b><span>de historial disponible en la app sin conexión</span></div>
-    </div>
-  </div>
-</section>
-
-<section class="band alt" id="funcionamiento">
-  <div class="wrap">
-    <div class="head"><h2>Cómo funciona</h2><p class="lead">Un solo backend atiende a los dos clientes. La web es la referencia funcional y la app lleva la misma información al terreno.</p></div>
-    <ol class="flow">
-      <li class="step"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12a7 7 0 0 1 14 0M8.5 12a3.5 3.5 0 0 1 7 0"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M2 19h20"/></svg></div><h3>Sensores en el ducto</h3><p>Miden acústica, movimiento, orientación, ambiente y batería, y envían los datos cada ciclo.</p><div class="tech mono">Telemetría IoT</div></li>
-      <li class="step"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg></div><h3>Backend central</h3><p>Recibe la telemetría, calcula el indicador de fuga, genera y escala las alertas y envía las notificaciones push.</p><div class="tech mono">Go · API REST · FCM</div></li>
-      <li class="step"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div><h3>Plataforma web</h3><p>Mapa del gasoducto, telemetría, clasificación y etiquetado de alertas e historial exportable a Excel.</p><div class="tech mono">SPA para operadores</div></li>
-      <li class="step"><div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div><h3>App Android</h3><p>Notificaciones por nivel, detalle y clasificación de alertas, reportes de inspección con fotos y modo sin conexión.</p><div class="tech mono">Kotlin · Jetpack Compose · Room</div></li>
+    <ol class="arch" aria-label="Arquitectura de AGATHA">
+      <li><b>Sensores</b><span>Acústica, movimiento, ambiente y batería</span></li>
+      <li><b>Backend</b><span>Indicadores, alertas y push</span></li>
+      <li><b>Plataforma web</b><span>Mapa, clasificación e historial</span></li>
+      <li><b>App Android</b><span>Notificación, inspección y fotos</span></li>
     </ol>
   </div>
 </section>
 
-<section class="band" id="capturas">
+<section class="band" id="producto">
   <div class="wrap">
-    <div class="head"><h2>Capturas</h2><p class="lead">Pantallas de la plataforma web y de la aplicación móvil.</p></div>
+    <div class="head"><div class="kicker">Producto</div><h2>Lo que construimos, en pantalla</h2><p class="lead">Pantallas reales de AGATHA con datos de ejemplo.</p></div>
     <div class="tabs" role="tablist" aria-label="Plataforma">
-      <button class="tab" role="tab" id="t-web" aria-controls="g-web" aria-selected="true">Plataforma web</button>
-      <button class="tab" role="tab" id="t-app" aria-controls="g-app" aria-selected="false">App Android</button>
+      <button class="tab" role="tab" id="t-app" aria-controls="g-app" aria-selected="true">App Android</button>
+      <button class="tab" role="tab" id="t-web" aria-controls="g-web" aria-selected="false">Plataforma web</button>
     </div>
-    <div class="gal web" id="g-web" role="tabpanel" aria-labelledby="t-web"></div>
-    <div class="gal app" id="g-app" role="tabpanel" aria-labelledby="t-app" hidden></div>
+    <div class="gal app" id="g-app" role="tabpanel" aria-labelledby="t-app"></div>
+    <div class="gal web" id="g-web" role="tabpanel" aria-labelledby="t-web" hidden></div>
     <div class="gnav"><button type="button" id="prev" aria-label="Anterior">←</button><button type="button" id="next" aria-label="Siguiente">→</button></div>
-    <p class="note">Las capturas de la web corresponden al prototipo aprobado y usan datos de ejemplo.</p>
   </div>
 </section>
 
-<section class="band alt" id="equipo">
+<section class="band alt" id="metodo">
   <div class="wrap">
-    <div class="head"><h2>Equipo HIVEND Solutions</h2><p class="lead">Cinco integrantes responsables de la plataforma web, el backend, la app móvil y la documentación del proyecto.</p></div>
+    <div class="head"><div class="kicker">Cómo trabajamos</div><h2>Entregas cortas, cliente siempre al tanto</h2><p class="lead">Trabajamos con Scrum en sprints de dos semanas. Usted ve avances funcionando desde el primer mes, no al final.</p></div>
+    <ol class="steps">
+      <li><h3>Entender</h3><p>Levantamos el problema con su equipo y lo convertimos en un backlog priorizado con reglas de negocio claras.</p></li>
+      <li><h3>Diseñar</h3><p>Arquitectura, modelo de datos y prototipos navegables que usted valida antes de escribir código.</p></li>
+      <li><h3>Construir</h3><p>Web, móvil y backend avanzan en paralelo, con una demo al cierre de cada sprint.</p></li>
+      <li><h3>Probar y acompañar</h3><p>Pruebas de integración de punta a punta, manuales, capacitación y soporte con garantía.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="equipo">
+  <div class="wrap">
+    <div class="head"><div class="kicker">Equipo</div><h2>Las personas detrás del código</h2><p class="lead">Cinco ingenieros que cubren producto, web, backend, móvil y calidad.</p></div>
     <div class="team" id="team"></div>
   </div>
 </section>
 
-<section class="band" id="avances">
+<section class="band contact" id="contacto">
   <div class="wrap">
-    <div class="head"><h2>Avances</h2><p class="lead">Siete sprints de dos semanas con Scrum, del 31 de agosto al 6 de diciembre de 2026.</p></div>
-    <ol class="tl" id="tl"></ol>
-    <div class="built">
-      <div class="box"><h3><span class="ico" style="margin:0;width:36px;height:36px">W</span>Plataforma web</h3><ul><li>Mapa del gasoducto con estado de cada punto y leyenda</li><li>Panel de últimas alertas y notificación de nuevas</li><li>Clasificación, etiquetado y observaciones</li><li>Telemetría por dispositivo</li><li>Historial de alertas con filtros y exportación a Excel</li></ul></div>
-      <div class="box"><h3><span class="ico" style="margin:0;width:36px;height:36px">B</span>Backend</h3><ul><li>API de dispositivos, series y alertas</li><li>Cálculo de alertas por nivel y escalamiento</li><li>Registro de celulares y envío de notificaciones push</li><li>Acceso protegido con clave de API</li></ul></div>
-      <div class="box"><h3><span class="ico" style="margin:0;width:36px;height:36px">M</span>App Android</h3><ul><li>Alertas con notificación y sonido por nivel</li><li>Clasificación desde el detalle y reporte de inspección con fotos</li><li>Dispositivos con gráficas de 24 horas de los sensores</li><li>Mapa de sensores e historial del dispositivo</li><li>Funcionamiento sin conexión y sincronización</li></ul></div>
-    </div>
+    <h2>¿Tiene una operación que necesita software así?</h2>
+    <p>Cuéntenos qué quiere resolver. Le respondemos con una propuesta de alcance, tiempos y equipo.</p>
+    <div class="cta" id="cta-contacto"></div>
   </div>
 </section>
 
-<section class="band alt" id="entregables">
+<footer>
   <div class="wrap">
-    <div class="head"><h2>Entregables</h2><p class="lead">Documentos del proyecto. Todos siguen la plantilla común de HIVEND con control de versiones, autores y referencias.</p></div>
-    <table class="stack">
-      <thead><tr><th>Documento</th><th>Responsable</th><th>Aportes</th><th>Enlace</th></tr></thead>
-      <tbody id="docs"></tbody>
-    </table>
-  </div>
-</section>
-
-<footer class="band">
-  <div class="wrap">
-    <div class="fl"><img src="assets/img/hivend-isotipo.png" alt=""><span>HIVEND Solutions<small>Equipo de desarrollo</small></span></div>
-    <div><b>AGATHA</b> · Sistema de Monitoreo y Alertas Tempranas<br>Gasoducto Otero–Santana · Cliente: 0G Colombia S.A.S.</div>
-    <div>Equipo HIVEND Solutions · 2026</div>
+    <div class="fl"><img src="assets/img/hivend-isotipo.png" alt="">HIVEND Solutions</div>
+    <div>Desarrollo de software web, móvil e IoT · Colombia · 2026</div>
   </div>
 </footer>
 
 <script>
 {
 /* ====== CONTENIDO EDITABLE ======
-   Para agregar una foto: copie la imagen en assets/img/equipo/ y escriba su ruta en "foto".
-   Para enlazar un documento: escriba su URL en "url" (por ejemplo, un PDF del repositorio o un enlace de Drive). */
+   Foto de un integrante: copie la imagen en assets/img/equipo/ y escriba su ruta en "foto".
+   Contacto: escriba el correo del equipo en "correo" para mostrar el botón "Escríbanos". */
+const contacto = {correo:''};
 const equipo = [
-  {nombre:'Jhoan Sebastián Caicedo Castro', ini:'SC', rol:'Líder del proyecto', area:'Frontend web', foto:'',
-   tareas:['05 · Documento de Análisis','Manual de usuario web','Validación del 07 con el cliente']},
-  {nombre:'Juan Sebastián Varona Realpe', ini:'JV', rol:'Arquitecto de software', area:'Backend', foto:'',
-   tareas:['06 · Documento de Diseño','Manual técnico web y backend']},
-  {nombre:'Nelson Rodrigo López Vidales', ini:'NL', rol:'Planificación y seguimiento', area:'App móvil Android', foto:'',
-   tareas:['07 · Soporte y Garantías','Landing page del equipo']},
-  {nombre:'Edwin Alejandro Ordoñez Chacon', ini:'EO', rol:'Gestión documental', area:'App móvil Android', foto:'',
-   tareas:['04 · Modelo Conceptual']},
-  {nombre:'Oscar Mauricio Solarte Rosales', ini:'OS', rol:'Calidad, QA y validación', area:'App móvil Android', foto:'',
-   tareas:['08 · Pruebas']},
-];
-const documentos = [
-  {n:'04', t:'Modelo Conceptual', d:'Modelo completo del dominio; base para el modelo E-R.', r:'Edwin Ordoñez', a:'Sebastián Caicedo, Juan Varona', url:''},
-  {n:'05', t:'Documento de Análisis', d:'Actores, historias de usuario, requisitos y reglas de negocio.', r:'Sebastián Caicedo', a:'Equipo móvil', url:''},
-  {n:'06', t:'Documento de Diseño', d:'Arquitectura, interfaz web y móvil, flujos e integración push.', r:'Juan Varona', a:'Sebastián Caicedo, equipo móvil', url:''},
-  {n:'07', t:'Soporte y Garantías', d:'Alcance del soporte y de la garantía al cierre del proyecto.', r:'Nelson López', a:'Validación: Sebastián Caicedo', url:''},
-  {n:'08', t:'Pruebas', d:'Plan común, pruebas de integración sensor → backend → web → app e informe de calidad.', r:'Oscar Solarte', a:'Juan Varona, Sebastián Caicedo, equipo móvil', url:''},
-  {n:'09', t:'Manual de usuario web', d:'Guía para el operador de la plataforma web.', r:'Sebastián Caicedo', a:'', url:''},
-  {n:'09', t:'Manual técnico web y backend', d:'Instalación, despliegue y mantenimiento.', r:'Juan Varona', a:'', url:''},
-  {n:'09', t:'Manual de usuario móvil', d:'Guía para el personal de campo.', r:'Equipo móvil', a:'', url:''},
-  {n:'09', t:'Manual técnico móvil', d:'Compilación, distribución y mantenimiento de la app; referencia al backend.', r:'Equipo móvil', a:'', url:''},
-];
-const sprints = [
-  {t:'Levantamiento y consolidación del backlog', i:'2026-08-31', f:'2026-09-13'},
-  {t:'Arquitectura, modelo de datos y prototipos', i:'2026-09-14', f:'2026-09-27'},
-  {t:'Núcleo web y núcleo móvil de alertas', i:'2026-09-28', f:'2026-10-11'},
-  {t:'Clasificación, telemetría, inspección y evidencias', i:'2026-10-12', f:'2026-10-25'},
-  {t:'Modo sin conexión, mapa móvil e integración', i:'2026-10-26', f:'2026-11-08'},
-  {t:'Pruebas e integración con el backend real', i:'2026-11-09', f:'2026-11-22'},
-  {t:'Estabilización, documentación y entrega final', i:'2026-11-23', f:'2026-12-06'},
+  {nombre:'Jhoan Sebastián Caicedo Castro', ini:'SC', rol:'Líder de proyecto · Frontend web', foto:'',
+   bio:'Coordina el equipo y la relación con el cliente; construye la plataforma web.', skills:['Frontend','UX','Gestión']},
+  {nombre:'Juan Sebastián Varona Realpe', ini:'JV', rol:'Arquitecto de software · Backend', foto:'',
+   bio:'Diseña la arquitectura y los servicios que conectan sensores, web y móvil.', skills:['Go','APIs REST','Arquitectura']},
+  {nombre:'Nelson Rodrigo López Vidales', ini:'NL', rol:'Desarrollador Android · Planificación', foto:'',
+   bio:'Desarrolla la app móvil y lleva la planificación y el seguimiento del proyecto.', skills:['Kotlin','Compose','Offline-first']},
+  {nombre:'Edwin Alejandro Ordoñez Chacon', ini:'EO', rol:'Desarrollador Android · Modelado', foto:'',
+   bio:'Desarrolla la app móvil y modela el dominio y los datos del sistema.', skills:['Android','Modelado de datos']},
+  {nombre:'Oscar Mauricio Solarte Rosales', ini:'OS', rol:'Calidad y QA · Android', foto:'',
+   bio:'Asegura que cada entrega funcione de punta a punta antes de llegar al cliente.', skills:['QA','Pruebas de integración']},
 ];
 const capturas = {
+  app:[
+    {src:'assets/img/app-alertas.jpg', t:'Mis alertas', d:'Alertas activas por nivel y estado de gestión.'},
+    {src:'assets/img/app-detalle.jpg', t:'Detalle de alerta', d:'Datos del sensor, indicador y línea de tiempo del evento.'},
+    {src:'assets/img/app-clasificar.jpg', t:'Clasificación en campo', d:'Confirmada o falsa alerta, con fecha, hora y origen.'},
+    {src:'assets/img/app-sensores.jpg', t:'Sensores del nodo', d:'Gráficas de las últimas 24 horas por tipo de sensor.'},
+    {src:'assets/img/app-mapa.jpg', t:'Mapa del gasoducto', d:'Trazado y estado de cada punto de medición.'},
+    {src:'assets/img/app-mapa-sensor.jpg', t:'Ficha del sensor', d:'Ubicación, estado y acceso directo a la inspección.'},
+    {src:'assets/img/app-historial.jpg', t:'Historial', d:'Filtros por fecha, nivel y evento; exportación.'},
+    {src:'assets/img/app-sincronizacion.jpg', t:'Sincronización', d:'Trabajo sin conexión y envío automático al volver la señal.'},
+  ],
   web:[
     {src:'assets/img/web-mapa.jpg', t:'Mapa y alertas', d:'Estado de cada punto del gasoducto, últimas alertas y sensores.'},
     {src:'assets/img/web-detalle.jpg', t:'Detalle y clasificación', d:'Confirmar o marcar como falsa alerta, con observaciones.'},
     {src:'assets/img/web-historial.jpg', t:'Historial de alertas', d:'Filtros por dispositivo, fechas, nivel, evento y estado; exportación a Excel.'},
-  ],
-  app:[
-    {src:'assets/img/app-dispositivos.jpg', t:'Dispositivos', d:'Batería, última comunicación y gráficas de los sensores.'},
-    {src:'assets/img/app-historial.jpg', t:'Historial', d:'Alertas del dispositivo con nivel y estado de gestión.'},
-    {src:'assets/img/app-mantenimiento.jpg', t:'Historial filtrado', d:'Eventos de mantenimiento por rango de fechas.'},
   ],
 };
 /* ====== FIN DEL CONTENIDO EDITABLE ====== */
@@ -360,30 +342,20 @@ document.getElementById('team').innerHTML = equipo.map(p => `
     <div class="av">${p.foto ? `<img src="${esc(p.foto)}" alt="Foto de ${esc(p.nombre)}">` : `<span aria-hidden="true">${esc(p.ini)}</span>`}</div>
     <h3>${esc(p.nombre)}</h3>
     <div class="role">${esc(p.rol)}</div>
-    <div class="area">${esc(p.area)}</div>
-    <ul>${p.tareas.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <p>${esc(p.bio)}</p>
+    <div class="tech">${p.skills.map(x => `<span>${esc(x)}</span>`).join('')}</div>
   </article>`).join('');
 
-document.getElementById('docs').innerHTML = documentos.map(d => `
-  <tr><td><span class="n">${esc(d.n)}</span><b>${esc(d.t)}</b><small>${esc(d.d)}</small></td>
-  <td>${esc(d.r)}</td><td>${esc(d.a)}</td>
-  <td>${d.url ? `<a class="doc" href="${esc(d.url)}" target="_blank" rel="noopener">Abrir ↗</a>` : '<span class="soon">En elaboración</span>'}</td></tr>`).join('');
-
-const fmt = s => { const [y,m,d] = s.split('-'); return `${d}/${m}`; };
-const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-const local = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
-document.getElementById('tl').innerHTML = sprints.map((s, i) => {
-  const st = today > local(s.f) ? 'done' : today >= local(s.i) ? 'now' : 'next';
-  const lbl = {done:'Completado', now:'En curso', next:'Pendiente'}[st];
-  return `<li class="sp ${st}"><div class="dot">${st === 'done' ? '✓' : i+1}</div><div><div class="d mono">Sprint ${i+1} · ${fmt(s.i)}–${fmt(s.f)}</div><h3>${esc(s.t)}</h3><span class="st">${lbl}</span></div></li>`;
-}).join('');
+document.getElementById('cta-contacto').innerHTML = (contacto.correo
+  ? `<a class="btn p" href="mailto:${esc(contacto.correo)}">Escríbanos</a>` : '')
+  + `<a class="btn s" href="#caso">Ver el caso AGATHA</a>`;
 
 const fig = (c, k) => k === 'web'
   ? `<figure><div class="bf"><div class="bar"><i></i><i></i><i></i></div><img src="${esc(c.src)}" alt="${esc(c.t)}" loading="lazy"></div><figcaption><b>${esc(c.t)}</b>${esc(c.d)}</figcaption></figure>`
   : `<figure><div class="pf"><img src="${esc(c.src)}" alt="${esc(c.t)}" loading="lazy"></div><figcaption><b>${esc(c.t)}</b>${esc(c.d)}</figcaption></figure>`;
 for (const k of ['web','app']) document.getElementById('g-' + k).innerHTML = capturas[k].map(c => fig(c, k)).join('');
 
-let cur = 'web';
+let cur = 'app';
 const tabs = document.querySelectorAll('.tab');
 const show = k => {
   cur = k;
@@ -393,16 +365,12 @@ const show = k => {
 tabs.forEach(t => t.addEventListener('click', () => show(t.id.slice(2))));
 const move = dir => {
   const g = document.getElementById('g-' + cur);
-  const w = g.firstElementChild ? g.firstElementChild.getBoundingClientRect().width + 20 : 300;
+  const w = g.firstElementChild ? g.firstElementChild.getBoundingClientRect().width + 22 : 300;
   g.scrollBy({left: dir * w, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
 };
 document.getElementById('prev').addEventListener('click', () => move(-1));
 document.getElementById('next').addEventListener('click', () => move(1));
-document.querySelectorAll('.gal').forEach(g => g.addEventListener('keydown', e => { if (e.key === 'ArrowRight') move(1); if (e.key === 'ArrowLeft') move(-1); }));
-document.querySelectorAll('.gal').forEach(g => g.tabIndex = 0);
-
-new MutationObserver(() => { for (const c of document.querySelectorAll('.stack td:not([data-l])')) { let i = 0, p = c; while (p = p.previousElementSibling) i += p.colSpan; c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || ''; } }).observe(document, {childList:true, subtree:true});
-for (const c of document.querySelectorAll('.stack td:not([data-l])')) { let i = 0, p = c; while (p = p.previousElementSibling) i += p.colSpan; c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || ''; }
+document.querySelectorAll('.gal').forEach(g => { g.tabIndex = 0; g.addEventListener('keydown', e => { if (e.key === 'ArrowRight') move(1); if (e.key === 'ArrowLeft') move(-1); }); });
 }
 </script>
 </body>
