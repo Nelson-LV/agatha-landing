@@ -200,7 +200,7 @@ footer .fl{display:flex;align-items:center;gap:12px;color:#fff;font-weight:650}f
       <div class="proof"><span><i></i>Web + móvil + backend</span><span><i></i>Offline-first</span><span><i></i>Alertas push en tiempo real</span></div>
     </div>
     <div class="shot" aria-label="Plataforma web y app móvil construidas por HIVEND para AGATHA">
-      <div class="laptop"><div class="bar"><i></i><i></i><i></i></div><img src="assets/img/web-mapa.jpg" alt="Plataforma web AGATHA con el mapa del gasoducto y las últimas alertas"></div>
+      <div class="laptop"><div class="bar"><i></i><i></i><i></i></div><img src="assets/img/web-historial.jpg" alt="Plataforma web AGATHA: historial de alertas con filtros por nivel, evento y estado"></div>
       <div class="phone"><img src="assets/img/app-alertas.jpg" alt="App Android AGATHA: lista de alertas por nivel"></div>
     </div>
   </div>
@@ -254,7 +254,7 @@ footer .fl{display:flex;align-items:center;gap:12px;color:#fff;font-weight:650}f
 
 <section class="band" id="producto">
   <div class="wrap">
-    <div class="head"><div class="kicker">Producto</div><h2>Lo que construimos, en pantalla</h2><p class="lead">Pantallas reales de AGATHA con datos de ejemplo.</p></div>
+    <div class="head"><div class="kicker">Producto</div><h2>Lo que construimos, en pantalla</h2><p class="lead">Pantallas reales de AGATHA. Por confidencialidad del cliente, ocultamos su marca y la ubicación del trazado.</p></div>
     <div class="tabs" role="tablist" aria-label="Plataforma">
       <button class="tab" role="tab" id="t-app" aria-controls="g-app" aria-selected="true">App Android</button>
       <button class="tab" role="tab" id="t-web" aria-controls="g-web" aria-selected="false">Plataforma web</button>
@@ -329,9 +329,11 @@ const capturas = {
     {src:'assets/img/app-sincronizacion.jpg', t:'Sincronización', d:'Trabajo sin conexión y envío automático al volver la señal.'},
   ],
   web:[
-    {src:'assets/img/web-mapa.jpg', t:'Mapa y alertas', d:'Estado de cada punto del gasoducto, últimas alertas y sensores.'},
-    {src:'assets/img/web-detalle.jpg', t:'Detalle y clasificación', d:'Confirmar o marcar como falsa alerta, con observaciones.'},
     {src:'assets/img/web-historial.jpg', t:'Historial de alertas', d:'Filtros por dispositivo, fechas, nivel, evento y estado; exportación a Excel.'},
+    {src:'assets/img/web-detalle.jpg', t:'Gestión de una alerta', d:'Por qué se generó, nivel de anomalía y línea de tiempo del evento.'},
+    {src:'assets/img/web-clasificar.jpg', t:'Clasificación', d:'Confirmar alerta real o falsa alerta; la decisión queda registrada y no se modifica.'},
+    {src:'assets/img/web-telemetria.jpg', t:'Telemetría del sensor', d:'Índice de anomalía acústica, densidad y bandas de sonido con sus umbrales.'},
+    {src:'assets/img/web-mapa.jpg', t:'Centro de control', d:'Mapa del trazado, alertas activas y estado de los sensores (mapa desenfocado por confidencialidad).'},
   ],
 };
 /* ====== FIN DEL CONTENIDO EDITABLE ====== */
