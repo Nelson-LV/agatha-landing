@@ -3,3 +3,6 @@ Identidad visual/
 
 # Configuración local de Claude Code (skills, vista previa). Las skills se restauran con skills-lock.json
 .claude/
+
+# Plan de trabajo local
+PLAN.md

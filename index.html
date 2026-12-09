@@ -58,6 +58,7 @@ h3{font-size:19px;line-height:1.3}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;position:relative;z-index:1}
 .hero h1{font-size:clamp(36px,5vw,60px);line-height:1.03;max-width:16ch}
 .hero h1 em{font-style:normal;color:var(--teal)}
+.hero h1 .sw{white-space:nowrap}.hero h1 .sc{display:inline-block;text-align:center}
 .hero p{color:#c3cfe6;font-size:18.5px;max-width:56ch;margin:20px 0 0}
 .tag{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:#c3cfe6;margin-bottom:20px}
 .tag img{width:24px;height:auto}
@@ -218,6 +219,21 @@ footer .fl{display:flex;align-items:center;gap:12px;color:#fff;font-weight:650}f
   [data-r],.hero .copy>*,.laptop,.phone,.pipe .node{opacity:1!important;transform:none!important}
   .pipe .line{stroke-dashoffset:0}.toast{display:none}.steps li::after{transform:scaleX(1)}}
 
+/* Efectos de texto */
+/* Text mask: las letras son una ventana a un mapamundi satelital (NASA Blue Marble con relieve marino, dominio público;
+   océano aclarado a azules de marca) que corre en horizontal sin fin: avanza justo un ancho de imagen, así el bucle no salta.
+   Excepción a "solo transform/opacity": background-clip:text exige mover el fondo (background-position).
+   Es un solo bloque y se pausa fuera de pantalla; con "reducir movimiento" queda quieta. */
+.statement{background:var(--navy);color:#fff;padding:clamp(64px,10vw,140px) max(5vw,16px);overflow:hidden}
+.statement .big{margin:0;font-size:clamp(54px,12.5vw,190px);line-height:.9;font-weight:700;letter-spacing:-.035em;
+  --th:clamp(300px,46vw,560px);color:var(--blue);background:var(--blue) url(assets/img/mundo-satelite.jpg) 0 52%/auto var(--th) repeat-x;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:pan 70s linear infinite paused}
+.statement.on .big{animation-play-state:running}
+@keyframes pan{to{background-position:calc(var(--th) * -2.6087) 52%}}
+.statement .big span{display:block}
+.statement .cap{margin:clamp(20px,3vw,36px) 0 0;font:500 13px "JetBrains Mono",ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase;color:#a9b8d6}
+
 /* Intro: el isotipo se dibuja trazo a trazo */
 :root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1)}
 .intro-screen{display:none}
@@ -232,9 +248,6 @@ html.intro .intro-screen{position:fixed;inset:0;z-index:100;display:grid;place-c
 .intro-word span{display:inline-block;width:.86em;text-align:center}
 .intro-word .e1{color:#2ec4ea}.intro-word .e2{color:#3a9cf2}.intro-word .e3{color:#4a78f4}
 .intro-sub{font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.5em;margin-right:-.5em;color:#a9b8d6;opacity:0;animation:hv-rise .45s var(--ease-out) 1.9s forwards}
-.intro-skip{position:absolute;right:max(5vw,16px);bottom:max(4vh,16px);min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #ffffff30;background:none;color:#c3cfe6;font:500 14px Geist,system-ui,sans-serif;cursor:pointer;opacity:0;animation:hv-fade .3s ease .6s forwards}
-.intro-skip:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
-@media(hover:hover) and (pointer:fine){.intro-skip:hover{background:#ffffff12;color:#fff}}
 .intro-screen.out{opacity:0;pointer-events:none}
 .intro-screen.out .intro-mark{transform:translateY(-10px) scale(.97)}
 @keyframes hv-draw{to{stroke-dashoffset:0}}
@@ -285,7 +298,6 @@ html.intro .hero *,html.intro .hero *::before,html.intro .hero *::after{animatio
   </svg>
   <div class="intro-word" aria-hidden="true"><span>H</span><span>I</span><span>V</span><span class="e1">E</span><span class="e2">N</span><span class="e3">D</span></div>
   <div class="intro-sub" aria-hidden="true">SOLUTIONS</div>
-  <button class="intro-skip" type="button" id="intro-skip">Saltar intro</button>
 </div>
 
 <header class="nav">
@@ -350,6 +362,13 @@ html.intro .hero *,html.intro .hero *::before,html.intro .hero *::after{animatio
     </div>
   </div>
 </section>
+
+<div class="statement">
+  <div class="wrap">
+    <p class="big"><span>Del terreno</span><span>a la pantalla.</span></p>
+    <p class="cap">Caso AGATHA · monitoreo de un gasoducto en zona rural</p>
+  </div>
+</div>
 
 <section class="band alt" id="caso">
   <div class="wrap">
@@ -484,6 +503,7 @@ document.getElementById('cta-contacto').innerHTML = (contacto.correo
   ? `<a class="btn p" href="mailto:${esc(contacto.correo)}">Escríbanos</a>` : '')
   + `<a class="btn s" href="#caso">Ver el caso AGATHA</a>`;
 
+
 const fig = (c, k) => k === 'web'
   ? `<figure><div class="bf"><div class="bar"><i></i><i></i><i></i></div><img src="${esc(c.src)}" alt="${esc(c.t)}" loading="lazy"></div><figcaption><b>${esc(c.t)}</b>${esc(c.d)}</figcaption></figure>`
   : `<figure><div class="pf"><img src="${esc(c.src)}" alt="${esc(c.t)}" loading="lazy"></div><figcaption><b>${esc(c.t)}</b>${esc(c.d)}</figcaption></figure>`;
@@ -540,12 +560,12 @@ else {
     letters.forEach((s, i) => s.textContent = finals[i]);
     intro.classList.add('out');
     root.classList.remove('intro');
+    document.dispatchEvent(new Event('intro:end'));
     setTimeout(() => intro.remove(), 600);
   };
 
   setTimeout(() => scramble(performance.now()), 1450);
   timer = setTimeout(finish, 2700);
-  document.getElementById('intro-skip').addEventListener('click', finish);
   intro.addEventListener('click', finish);
   addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') finish(); }, { once: true });
 }
@@ -577,6 +597,74 @@ else {
     e.target.classList.add('in'); io.unobserve(e.target);
     if (e.target.classList.contains('fact')) { const b = e.target.querySelector('b'); if (b) count(b); } } }, {threshold: .15, rootMargin: '0px 0px -40px 0px'});
   els.forEach(e => io.observe(e));
+
+  /* Scramble en los kickers (texto mono: el ancho no salta). Letras se fijan de izquierda a derecha. */
+  const pool = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#<>';
+  const scramble = el => {
+    const fin = el.textContent, base = 450, per = 60, end = base + fin.length * per;
+    el.setAttribute('aria-label', fin);
+    let t0 = 0, last = -1e9;
+    const step = now => {
+      t0 ||= now; const t = now - t0;
+      if (t >= end) { el.textContent = fin; el.removeAttribute('aria-label'); return; }
+      if (now - last >= 55) { // ~18 cambios por segundo, como la intro
+        last = now;
+        el.textContent = [...fin].map((c, i) => c === ' ' || t >= base + i * per ? c : pool[(Math.random() * pool.length) | 0]).join('');
+      }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step); // arranca ya revuelto mientras aparece y se resuelve letra a letra
+  };
+  const ko = new IntersectionObserver(entries => { for (const e of entries) if (e.isIntersecting) { ko.unobserve(e.target); scramble(e.target); } }, {threshold: 1, rootMargin: '0px 0px -40px 0px'});
+  document.querySelectorAll('.kicker').forEach(k => ko.observe(k));
+
+  /* La imagen del text mask solo se mueve mientras la banda está en pantalla */
+  const st = document.querySelector('.statement');
+  if (st) new IntersectionObserver(([e]) => st.classList.toggle('on', e.isIntersecting)).observe(st);
+}
+
+/* Scramble del título del hero. Geist no es monoespaciada: cada letra va en una caja con el ancho
+   de la letra final, así la línea no salta. Al terminar se restaura el HTML original (con su kerning). */
+const h1 = document.querySelector('.hero h1');
+const scrambleTitle = () => {
+  const html = h1.innerHTML, label = h1.textContent;
+  const chars = [];
+  const walk = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType !== 3) return walk(n);
+    const frag = document.createDocumentFragment();
+    for (const part of n.textContent.split(/(\s+)/)) {
+      if (!part) continue;
+      if (/^\s+$/.test(part)) { frag.append(part); continue; }
+      const w = document.createElement('span'); w.className = 'sw'; w.setAttribute('aria-hidden', 'true');
+      for (const c of part) { const s = document.createElement('span'); s.className = 'sc'; s.textContent = c; w.append(s); chars.push(s); }
+      frag.append(w);
+    }
+    n.replaceWith(frag);
+  });
+  h1.setAttribute('aria-label', label);
+  walk(h1);
+  const fin = chars.map(s => s.textContent);
+  chars.forEach(s => s.style.width = s.getBoundingClientRect().width + 'px');
+  const up = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', lo = 'abcdefghijklmnopqrstuvwxyz#/<>';
+  const per = 22, base = 120, end = base + chars.length * per;
+  let t0 = 0, last = -1e9;
+  const step = now => {
+    t0 ||= now; const t = now - t0;
+    if (t >= end) { h1.innerHTML = html; h1.removeAttribute('aria-label'); return; }
+    if (now - last >= 55) {
+      last = now;
+      chars.forEach((s, i) => {
+        if (t >= base + i * per) s.textContent = fin[i];
+        else { const p = fin[i] === fin[i].toUpperCase() ? up : lo; s.textContent = p[(Math.random() * p.length) | 0]; }
+      });
+    }
+    requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+};
+if (h1 && !rm) {
+  if (document.documentElement.classList.contains('intro')) document.addEventListener('intro:end', scrambleTitle, {once: true});
+  else document.fonts.ready.then(scrambleTitle); // medir con Geist ya cargada
 }
 }
 </script>
