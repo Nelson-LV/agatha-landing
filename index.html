@@ -9,6 +9,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<script>
+/* Intro: se muestra en cada carga. Sin JS o con "reducir movimiento" no aparece (?intro la fuerza igual). */
+(function(){try{var force=/[?&]intro\b/.test(location.search);
+  if(!force&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.documentElement.classList.add('intro')}catch(e){}})();
+</script>
 <style>
 /* VOICE: equipo de ingeniería que se presenta a un cliente potencial: seguro, concreto, sin relleno.
    IDEA: "software que llega hasta el terreno": del sensor a la pantalla del técnico. El ducto atraviesa el hero.
@@ -209,9 +215,76 @@ footer .fl{display:flex;align-items:center;gap:12px;color:#fff;font-weight:650}f
   *,*::before,*::after{animation:none!important;transition:none!important}
   [data-r],.hero .copy>*,.laptop,.phone,.pipe .node{opacity:1!important;transform:none!important}
   .pipe .line{stroke-dashoffset:0}.toast{display:none}.steps li::after{transform:scaleX(1)}}
+
+/* Intro: el isotipo se dibuja trazo a trazo */
+:root{--ease-out:cubic-bezier(0.23,1,0.32,1);--ease-in-out:cubic-bezier(0.77,0,0.175,1)}
+.intro-screen{display:none}
+html.intro{overflow:hidden}
+html.intro .intro-screen{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:clamp(18px,3vh,28px);
+  background:radial-gradient(60% 50% at 50% 45%,#0e2a5c 0%,var(--navy) 55%,#071530 100%);color:#fff;transition:opacity .55s var(--ease-out)}
+.intro-mark{width:clamp(130px,20vw,190px);height:auto;overflow:visible;transition:transform .55s var(--ease-out)}
+.intro-mark .d{stroke-dasharray:1;stroke-dashoffset:1;animation:hv-draw var(--t,.6s) var(--ease-in-out) var(--d,0s) forwards}
+.intro-mark .n{opacity:0;transform:scale(.6);transform-box:fill-box;transform-origin:center;animation:hv-pop .35s var(--ease-out) var(--d,0s) forwards}
+.intro-mark .h{clip-path:inset(100% 0 0 0);animation:hv-fill .5s var(--ease-out) 1.25s forwards}
+.intro-word{display:flex;font:700 clamp(26px,3.6vw,36px)/1 Geist,system-ui,sans-serif;letter-spacing:.22em;margin-right:-.22em;opacity:0;animation:hv-fade .3s var(--ease-out) 1.45s forwards}
+.intro-word span{display:inline-block;width:.86em;text-align:center}
+.intro-word .e1{color:#2ec4ea}.intro-word .e2{color:#3a9cf2}.intro-word .e3{color:#4a78f4}
+.intro-sub{font:500 12px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.5em;margin-right:-.5em;color:#a9b8d6;opacity:0;animation:hv-rise .45s var(--ease-out) 1.9s forwards}
+.intro-skip{position:absolute;right:max(5vw,16px);bottom:max(4vh,16px);min-height:44px;padding:0 16px;border-radius:10px;border:1px solid #ffffff30;background:none;color:#c3cfe6;font:500 14px Geist,system-ui,sans-serif;cursor:pointer;opacity:0;animation:hv-fade .3s ease .6s forwards}
+.intro-skip:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media(hover:hover) and (pointer:fine){.intro-skip:hover{background:#ffffff12;color:#fff}}
+.intro-screen.out{opacity:0;pointer-events:none}
+.intro-screen.out .intro-mark{transform:translateY(-10px) scale(.97)}
+@keyframes hv-draw{to{stroke-dashoffset:0}}
+@keyframes hv-pop{to{opacity:1;transform:none}}
+@keyframes hv-fill{to{clip-path:inset(0 0 0 0)}}
+@keyframes hv-fade{to{opacity:1}}
+@keyframes hv-rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* Mientras la intro está en pantalla, la entrada del hero espera; arranca cuando la intro se retira */
+html.intro .hero *,html.intro .hero *::before,html.intro .hero *::after{animation-play-state:paused!important}
 </style>
 </head>
 <body>
+
+<div class="intro-screen" id="intro">
+  <svg class="intro-mark" viewBox="0 0 400 460" aria-hidden="true">
+    <defs>
+      <linearGradient id="hv-g" gradientUnits="userSpaceOnUse" x1="40" y1="60" x2="370" y2="420"><stop offset="0" stop-color="#14efc0"/><stop offset=".45" stop-color="#1fb8e8"/><stop offset="1" stop-color="#2f55e6"/></linearGradient>
+      <linearGradient id="hv-h" gradientUnits="userSpaceOnUse" x1="131" y1="156" x2="269" y2="304"><stop offset="0" stop-color="#14efc0"/><stop offset=".5" stop-color="#1fa8e8"/><stop offset="1" stop-color="#3d58ea"/></linearGradient>
+    </defs>
+    <g fill="none" stroke="url(#hv-g)" stroke-linecap="round" stroke-linejoin="round">
+      <path class="d" pathLength="1" stroke-width="11.5" style="--t:.7s" d="M200 102L310.85 166L310.85 294L200 358L89.15 294L89.15 166Z"/>
+      <g stroke-width="9.5">
+        <path class="d" pathLength="1" style="--t:.35s;--d:.45s" d="M200 102V41"/>
+        <path class="d" pathLength="1" style="--t:.35s;--d:.5s" d="M310.85 166L363.7 135.5"/>
+        <path class="d" pathLength="1" style="--t:.35s;--d:.55s" d="M310.85 294L363.7 324.5"/>
+        <path class="d" pathLength="1" style="--t:.35s;--d:.6s" d="M200 358V419"/>
+        <path class="d" pathLength="1" style="--t:.35s;--d:.65s" d="M89.15 294L36.3 324.5"/>
+        <path class="d" pathLength="1" style="--t:.35s;--d:.7s" d="M89.15 166L36.3 135.5"/>
+      </g>
+      <g stroke-width="9">
+        <circle class="n" style="--d:.75s" cx="200" cy="25" r="14"/>
+        <circle class="n" style="--d:.8s" cx="377.5" cy="127.5" r="14"/>
+        <circle class="n" style="--d:.85s" cx="377.5" cy="332.5" r="14"/>
+        <circle class="n" style="--d:.9s" cx="200" cy="435" r="14"/>
+        <circle class="n" style="--d:.95s" cx="22.5" cy="332.5" r="14"/>
+        <circle class="n" style="--d:1s" cx="22.5" cy="127.5" r="14"/>
+      </g>
+      <g stroke-width="9.5">
+        <path class="d" pathLength="1" style="--t:.4s;--d:.85s" d="M235.7 68.2L322.3 118.2"/>
+        <path class="d" pathLength="1" style="--t:.4s;--d:.9s" d="M358 180V280"/>
+        <path class="d" pathLength="1" style="--t:.4s;--d:.95s" d="M322.3 341.8L235.7 391.8"/>
+        <path class="d" pathLength="1" style="--t:.4s;--d:1s" d="M164.3 391.8L77.7 341.8"/>
+        <path class="d" pathLength="1" style="--t:.4s;--d:1.05s" d="M42 280V180"/>
+        <path class="d" pathLength="1" style="--t:.4s;--d:1.1s" d="M77.7 118.2L164.3 68.2"/>
+      </g>
+    </g>
+    <path class="h" fill="url(#hv-h)" d="M131 173L160 156V223H240V156L269 173V287L240 304V250H160V304L131 287Z"/>
+  </svg>
+  <div class="intro-word" aria-hidden="true"><span>H</span><span>I</span><span>V</span><span class="e1">E</span><span class="e2">N</span><span class="e3">D</span></div>
+  <div class="intro-sub" aria-hidden="true">SOLUTIONS</div>
+  <button class="intro-skip" type="button" id="intro-skip">Saltar intro</button>
+</div>
 
 <header class="nav">
   <div class="wrap">
@@ -430,6 +503,50 @@ const move = dir => {
 document.getElementById('prev').addEventListener('click', () => move(-1));
 document.getElementById('next').addEventListener('click', () => move(1));
 document.querySelectorAll('.gal').forEach(g => { g.tabIndex = 0; g.addEventListener('keydown', e => { if (e.key === 'ArrowRight') move(1); if (e.key === 'ArrowLeft') move(-1); }); });
+}
+
+/* Intro: scramble de "HIVEND" y salida hacia el hero */
+{
+const root = document.documentElement;
+const intro = document.getElementById('intro');
+if (!root.classList.contains('intro')) intro.remove();
+else {
+  const letters = [...intro.querySelectorAll('.intro-word span')];
+  const finals = letters.map(s => s.textContent);
+  const pool = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/#<>';
+  let raf = 0, timer = 0, done = false;
+
+  const scramble = t0 => {
+    let swapped = -Infinity;
+    const step = now => {
+      const t = now - t0;
+      const swap = now - swapped >= 55; // ~18 cambios por segundo: legible, no parpadeo
+      if (swap) swapped = now;
+      letters.forEach((s, i) => {
+        if (t >= 260 + i * 75) s.textContent = finals[i];
+        else if (swap) s.textContent = pool[(Math.random() * pool.length) | 0];
+      });
+      if (t < 260 + letters.length * 75) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+  };
+
+  const finish = () => {
+    if (done) return;
+    done = true;
+    cancelAnimationFrame(raf); clearTimeout(timer);
+    letters.forEach((s, i) => s.textContent = finals[i]);
+    intro.classList.add('out');
+    root.classList.remove('intro');
+    setTimeout(() => intro.remove(), 600);
+  };
+
+  setTimeout(() => scramble(performance.now()), 1450);
+  timer = setTimeout(finish, 2700);
+  document.getElementById('intro-skip').addEventListener('click', finish);
+  intro.addEventListener('click', finish);
+  addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') finish(); }, { once: true });
+}
 }
 </script>
 <script>
