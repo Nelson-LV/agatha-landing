@@ -17,7 +17,7 @@ Página estática publicada con GitHub Pages: `index.html` (HTML, CSS y JS en un
 - Vista previa local: configuración `landing` en `.claude/launch.json` (http://localhost:5500). La intro sale en cada carga; con "reducir movimiento" se omite salvo que se fuerce con `?intro`.
 - Para criterio visual de la landing usa `design-taste-frontend` (taste-skill); para diseñar, rediseñar o pulir UI, `impeccable` y `emil-design-eng`; para animaciones, `animate` y `review-animations`; para rendimiento de animaciones, `animation-performance` (en `.claude/skills/`).
 - Anima solo `transform` y `opacity`, y respeta `prefers-reduced-motion`.
-- Revisa que funcione en modo claro y oscuro, y en móvil (≥ 360 px de ancho).
+- La página va siempre en modo oscuro (`color-scheme:dark`). Revisa que funcione en móvil (≥ 360 px de ancho).
 
 ## Buenas prácticas
 - Cambios pequeños y enfocados; no reformatees el archivo completo.

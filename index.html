@@ -3,9 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0a1e42">
 <title>HIVEND Solutions · Desarrollo de software web, móvil e IoT</title>
 <meta name="description" content="HIVEND Solutions diseña y construye plataformas web, apps Android y backends para operaciones en campo. Caso destacado: AGATHA, monitoreo y alertas tempranas para un gasoducto.">
-<link rel="icon" href="assets/img/hivend-isotipo.png">
+<link rel="icon" href="assets/img/hivend-isotipo.svg" type="image/svg+xml">
+<link rel="alternate icon" href="assets/img/hivend-isotipo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -21,7 +24,7 @@
    PICTURE: producto real (web + app AGATHA) como prueba de lo que el equipo construye.
    COLOUR and TYPE: azul marino HIVEND #0A1E42, azul #2563EB, acento turquesa del isotipo; Geist + JetBrains Mono para datos.
    LAYOUT: bandas a todo el ancho, contenido a 1200px: oferta → servicios → caso → capturas → método → equipo → contacto. */
-:root{color-scheme:light dark;
+:root{color-scheme:dark;
   --bg:light-dark(#ffffff,#0b1220);--alt:light-dark(#f3f6fb,#0f182a);--card:light-dark(#ffffff,#121d33);
   --ink:light-dark(#0a1e42,#e6ecf7);--muted:light-dark(#4a5873,#9aa8c2);--line:light-dark(#dde4ef,#22304d);
   --navy:#0a1e42;--blue:light-dark(#2563eb,#60a5fa);--blue-s:light-dark(#e8f0fe,#162a52);--teal:#19d3c5;
@@ -111,7 +114,7 @@ h3{font-size:19px;line-height:1.3}
 .arch li{background:var(--alt);border:1px solid var(--line);border-radius:12px;padding:16px 18px;position:relative}
 .arch b{display:block;font-size:15.5px}
 .arch span{font-size:14px;color:var(--muted)}
-@media(min-width:800px){.arch li:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--blue);font-weight:700;z-index:1}}
+@media(min-width:800px){.arch li:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:500;z-index:1}}
 
 /* Capturas */
 .tabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:24px}
@@ -129,13 +132,28 @@ h3{font-size:19px;line-height:1.3}
 figcaption{margin-top:12px;font-size:14.5px;color:var(--muted)}
 figcaption b{color:var(--ink);font-weight:600;display:block}
 .gnav{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+/* Escritorio: la sección se fija y el scroll vertical desplaza las capturas en horizontal (solo transform).
+   El JS pone .pinned y la altura de la sección (alto de pantalla + recorrido); en móvil y con
+   "reducir movimiento" queda el carrusel normal que se desliza con el dedo. */
+#producto.pinned{padding:0}
+.pinned .pin{position:sticky;top:var(--navh,64px);height:calc(100svh - var(--navh,64px));overflow:hidden;
+  display:flex;flex-direction:column;justify-content:center;padding:28px max(5vw,16px)}
+.pinned .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:32px;align-items:end}
+.pinned .head{margin-bottom:28px}
+.pinned .tabs{margin-bottom:28px}
+.pinned .gal,.pinned .gnav{grid-column:1/-1}
+.pinned .gal{overflow:visible;scroll-snap-type:none;padding-bottom:0;will-change:transform}
+.pinned .gal.web figure{width:min(700px,calc((100svh - 400px) * 1.27))}
+.pinned .gal.app figure{width:min(240px,calc((100svh - 380px) * .45))}
+.pinned .gnav{display:none}
 .gnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
 
 /* Método */
 .steps{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;list-style:none;padding:0;margin:0;counter-reset:s}
 @media(min-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1050px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.steps li{counter-increment:s;padding-top:18px;border-top:2px solid var(--blue)}
+.steps li{counter-increment:s;padding-top:18px;border-top:1px solid var(--line);position:relative}
+.steps li::after{content:"";position:absolute;top:-1px;left:0;width:32px;height:2px;background:var(--blue)}
 .steps li::before{content:counter(s,decimal-leading-zero);display:block;font:500 13px "JetBrains Mono",monospace;color:var(--blue);margin-bottom:10px}
 .steps p{margin:8px 0 0;color:var(--muted);font-size:15.5px}
 
@@ -198,13 +216,11 @@ footer .fl{display:flex;align-items:center;gap:12px;color:#fff;font-weight:650}f
 .card .ico{transition:transform .3s ease,background .3s,color .3s}
 .card:hover .ico{transform:rotate(-6deg) scale(1.08);background:var(--blue);color:#fff}
 .member .av{transition:transform .3s ease}.member:hover .av{transform:scale(1.06)}
-.steps li{border-top:0;position:relative}
-.steps li::after{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:0 50%;transition:transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0s) + .2s)}
+.steps li::after{transform:scaleX(0);transform-origin:0 50%;transition:transform 1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0s) + .2s)}
 .steps li.in::after{transform:scaleX(1)}
 @media(min-width:800px){
-  .arch li:not(:last-child)::after{content:"";right:-12px;width:12px;height:2px;background:linear-gradient(90deg,var(--blue) 50%,transparent 0) 0 0/6px 2px;animation:flow .6s linear infinite}
-  .arch li:not(:last-child)::before{content:"";position:absolute;right:-15px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 4px #19d3c533;animation:blink 1.6s ease-in-out infinite;animation-delay:calc(var(--i,0) * .4s)}}
-@keyframes flow{to{background-position:6px 0}}
+  .arch li:not(:last-child)::after{content:"";right:-12px;width:12px;height:1px;background:var(--muted);opacity:.5}
+  .arch li:not(:last-child)::before{content:"";position:absolute;right:-15px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--teal);animation:blink 1.6s ease-in-out infinite;animation-delay:calc(var(--i,0) * .4s)}}
 @keyframes blink{0%,100%{opacity:.35}50%{opacity:1}}
 .fact b{font-variant-numeric:tabular-nums}
 .contact{position:relative;overflow:hidden}
@@ -302,7 +318,7 @@ html.intro .hero *,html.intro .hero *::before,html.intro .hero *::after{animatio
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#inicio"><img src="assets/img/hivend-isotipo.png" alt=""><span>HIVEND<small>Solutions</small></span></a>
+    <a class="brand" href="#inicio"><img src="assets/img/hivend-isotipo.svg" alt="" width="400" height="460"><span>HIVEND<small>Solutions</small></span></a>
     <nav class="links" aria-label="Secciones">
       <a href="#servicios">Servicios</a>
       <a href="#caso">Caso AGATHA</a>
@@ -335,7 +351,7 @@ html.intro .hero *,html.intro .hero *::before,html.intro .hero *::after{animatio
   </svg>
   <div class="wrap">
     <div class="copy">
-      <div class="tag"><img src="assets/img/hivend-isotipo.png" alt="">HIVEND Solutions · Equipo de desarrollo de software</div>
+      <div class="tag"><img src="assets/img/hivend-isotipo.svg" alt="" width="400" height="460">HIVEND Solutions · Equipo de desarrollo de software</div>
       <h1>Software que llega <em>hasta el terreno</em></h1>
       <p>Diseñamos y construimos plataformas web, apps Android y backends para operaciones que no se detienen: del sensor en campo a la pantalla de quien toma la decisión, en tiempo real y aun sin señal.</p>
       <div class="cta"><a class="btn p" href="#contacto">Cuéntenos su proyecto</a><a class="btn s" href="#caso">Ver caso AGATHA</a></div>
@@ -363,14 +379,14 @@ html.intro .hero *,html.intro .hero *::before,html.intro .hero *::after{animatio
   </div>
 </section>
 
-<div class="statement">
+<div class="statement" id="caso">
   <div class="wrap">
     <p class="big"><span>Del terreno</span><span>a la pantalla.</span></p>
     <p class="cap">Caso AGATHA · monitoreo de un gasoducto en zona rural</p>
   </div>
 </div>
 
-<section class="band alt" id="caso">
+<section class="band alt" id="caso-detalle">
   <div class="wrap">
     <div class="case">
       <div>
@@ -403,7 +419,7 @@ html.intro .hero *,html.intro .hero *::before,html.intro .hero *::after{animatio
 </section>
 
 <section class="band" id="producto">
-  <div class="wrap">
+  <div class="pin"><div class="wrap">
     <div class="head"><div class="kicker">Producto</div><h2>Lo que construimos, en pantalla</h2><p class="lead">Pantallas reales de AGATHA. Por confidencialidad del cliente, ocultamos su marca y la ubicación del trazado.</p></div>
     <div class="tabs" role="tablist" aria-label="Plataforma">
       <button class="tab" role="tab" id="t-app" aria-controls="g-app" aria-selected="true">App Android</button>
@@ -412,7 +428,7 @@ html.intro .hero *,html.intro .hero *::before,html.intro .hero *::after{animatio
     <div class="gal app" id="g-app" role="tabpanel" aria-labelledby="t-app"></div>
     <div class="gal web" id="g-web" role="tabpanel" aria-labelledby="t-web" hidden></div>
     <div class="gnav"><button type="button" id="prev" aria-label="Anterior">←</button><button type="button" id="next" aria-label="Siguiente">→</button></div>
-  </div>
+  </div></div>
 </section>
 
 <section class="band alt" id="metodo">
@@ -444,7 +460,7 @@ html.intro .hero *,html.intro .hero *::before,html.intro .hero *::after{animatio
 
 <footer>
   <div class="wrap">
-    <div class="fl"><img src="assets/img/hivend-isotipo.png" alt="">HIVEND Solutions</div>
+    <div class="fl"><img src="assets/img/hivend-isotipo.svg" alt="" width="400" height="460">HIVEND Solutions</div>
     <div>Desarrollo de software web, móvil e IoT · Colombia · 2026</div>
   </div>
 </footer>
@@ -516,11 +532,49 @@ const show = k => {
   tabs.forEach(t => t.setAttribute('aria-selected', String(t.id === 't-' + k)));
   for (const g of ['web','app']) document.getElementById('g-' + g).hidden = g !== k;
 };
-tabs.forEach(t => t.addEventListener('click', () => show(t.id.slice(2))));
+tabs.forEach(t => t.addEventListener('click', () => { show(t.id.slice(2)); pin.measure(); }));
+
+/* Capítulo fijado: en escritorio el scroll vertical mueve la galería activa en horizontal */
+const pin = (() => {
+  const sec = document.getElementById('producto');
+  const mq = matchMedia('(min-width: 900px) and (min-height: 720px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  let on = false, dist = 0, navh = 64, raf = 0;
+  const gal = () => document.getElementById('g-' + cur);
+  const paint = () => {
+    raf = 0;
+    if (!on) return;
+    const p = Math.min(1, Math.max(0, (navh - sec.getBoundingClientRect().top) / (dist || 1)));
+    gal().style.transform = `translate3d(${-p * dist}px,0,0)`;
+  };
+  const tick = () => { if (!raf) raf = requestAnimationFrame(paint); };
+  const measure = () => {
+    on = mq.matches;
+    sec.classList.toggle('pinned', on);
+    document.querySelectorAll('.gal').forEach(g => g.style.transform = '');
+    if (!on) { sec.style.height = ''; return; }
+    document.querySelectorAll('.gal img').forEach(i => i.loading = 'eager'); // las de la derecha entran sin esperar
+    navh = document.querySelector('.nav').offsetHeight;
+    document.documentElement.style.setProperty('--navh', navh + 'px');
+    const g = gal();
+    dist = Math.max(0, g.scrollWidth - g.clientWidth);
+    sec.style.height = (innerHeight - navh + dist) + 'px';
+    paint();
+  };
+  mq.addEventListener('change', measure);
+  addEventListener('resize', measure);
+  addEventListener('scroll', tick, {passive: true});
+  measure();
+  /* Avanzar con flechas/teclado: en modo fijado se mueve la página, que a su vez mueve la galería */
+  const step = dir => {
+    const f = gal().firstElementChild;
+    return dir * (f ? f.getBoundingClientRect().width + 22 : 300);
+  };
+  return {measure, get on() { return on; }, step};
+})();
 const move = dir => {
-  const g = document.getElementById('g-' + cur);
-  const w = g.firstElementChild ? g.firstElementChild.getBoundingClientRect().width + 22 : 300;
-  g.scrollBy({left: dir * w, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+  const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  if (pin.on) return scrollBy({top: pin.step(dir), behavior});
+  document.getElementById('g-' + cur).scrollBy({left: pin.step(dir), behavior});
 };
 document.getElementById('prev').addEventListener('click', () => move(-1));
 document.getElementById('next').addEventListener('click', () => move(1));
